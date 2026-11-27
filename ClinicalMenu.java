@@ -1,0 +1,6 @@
+package medicare;
+public class ClinicalMenu {
+ private final InputHelper in; private final DoctorService doctors; private final AppointmentService appointments;
+ public ClinicalMenu(InputHelper i,DoctorService d,AppointmentService a){in=i;doctors=d;appointments=a;}
+ public void show(){while(true){ConsolePrinter.title("DOCTORS & APPOINTMENTS");System.out.println("1. Add doctor\n2. View doctors\n3. Book appointment\n4. View appointments\n0. Back");int c=in.readInt("Choose: ");try{if(c==0)return;if(c==1){Doctor d=doctors.add(in.read("Doctor name: "),in.read("Phone: "),in.read("Specialization: "),in.readDouble("Consultation fee: "));ConsolePrinter.success("Doctor added. ID: "+d.getId());}else if(c==2){for(Doctor d:doctors.all())System.out.println(d);if(doctors.all().isEmpty())System.out.println("No doctors yet.");}else if(c==3){Appointment a=appointments.book(in.read("Patient ID: "),in.read("Doctor ID: "),in.read("Date (DD-MM-YYYY): "),in.read("Time: "));ConsolePrinter.success("Appointment booked. ID: "+a.getId());}else if(c==4){for(Appointment a:appointments.all())System.out.println(a);if(appointments.all().isEmpty())System.out.println("No appointments yet.");}else System.out.println("Invalid choice.");}catch(RuntimeException e){ConsolePrinter.error(e.getMessage());}}}
+}
